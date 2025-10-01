@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Layanan: Portofolio Kreatif & Interaktif</title>
+    <link rel="stylesheet" href="style.css"> <!-- Link ke CSS GLOBAL -->
+    <!-- Google Fonts: Poppins (Sans-serif) & Playfair Display (Serif untuk aksen) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Library JavaScript untuk Animasi -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <!-- --- CSS SPESIFIK UNTUK HALAMAN DETAIL LAYANAN PORTOFOLIO INI (TERMASUK FIX NAVIGASI) --- -->
+    <style>
+        /* Variabel Warna */
+        :root {
+            --primary-dark-blue: #0F1C36;
+            --secondary-dark-blue: #1A2B42;
+            --white: #FFFFFF;
+            --off-white: #F8F8F8;
+            --gold-accent: #FFD700;
+            --gold-gradient-start: #FFD700;
+            --gold-gradient-end: #DAA520;
+            --text-light: #E0E0E0;
+            --text-dark: #333333;
+            --detail-hero-image-bg-url: url('');
+        }
+
+        /* ========================================================================= */
+        /* --- NAVIGASI DAN DROPDOWN (FIXED & TERINTEGRASI) --- */
+        /* ========================================================================= */
+        .hero-section.nav-only {
+            height: auto;
+            min-height: 80px; 
+            background: var(--primary-dark-blue);
+            padding: 0;
+            position: sticky; 
+            top: 0;
+            z-index: 50;
+        }
+        .hero-section.nav-only .navbar {
+            background-color: var(--primary-dark-blue);
+            padding: 15px 5%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar .logo a {
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            z-index: 51;
+        }
+        .gold-text {
+            color: var(--gold-accent);
+        }
+        
+        /* Navigasi Links Container */
+        .nav-links {
+            display: flex; 
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--off-white);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--gold-accent);
+        }
+        
+        /* Dropdown Desktop */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            margin-left: 25px;
+        }
+        .dropdown .dropbtn {
+            color: var(--off-white); 
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s ease;
+        }
+        .dropdown:hover .dropbtn {
+            color: var(--gold-accent);
+        }
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: -15px; 
+            background-color: var(--secondary-dark-blue); 
+            min-width: 220px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.4);
+            z-index: 10;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+            border-radius: 5px;
+            padding: 5px 0;
+        }
+        .dropdown:hover .dropdown-content {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .dropdown-content a {
+            color: var(--off-white);
+            padding: 12px 16px;
+            display: block;
+            margin-left: 0;
+        }
+
+        /* Hamburger Menu (Mobile) */
+        .hamburger-menu {
+            display: none; 
+            color: var(--white);
+            font-size: 1.8rem; 
+            cursor: pointer;
+            z-index: 60; 
+        }
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-nav-overlay.open {
+            transform: translateX(0);
+        }
+        .mobile-nav-overlay .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: var(--white);
+            cursor: pointer;
+        }
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+        .mobile-nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            padding: 12px 20px;
+            margin: 8px 0;
+            transition: color 0.3s;
+        }
+        .mobile-nav-links a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* Dropdown Mobile */
+        .mobile-nav-links .dropdown-mobile .dropbtn-mobile {
+            color: var(--white);
+            display: flex; 
+            justify-content: space-between;
+            align-items: center;
+            width: 250px; 
+            padding: 12px 20px;
+            background-color: var(--secondary-dark-blue);
+            border-radius: 8px;
+            margin: 15px auto; 
+            cursor: pointer;
+        }
+        .mobile-nav-links .dropdown-content-mobile {
+            max-height: 0; 
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+        .mobile-nav-links .dropdown-content-mobile.show {
+            max-height: 500px; 
+            padding-top: 10px;
+        }
+        .mobile-nav-links .dropdown-content-mobile a {
+            font-size: 1.1rem;
+            margin: 5px auto; 
+            width: fit-content;
+            border-left: 3px solid var(--gold-accent);
+        }
+        .mobile-nav-links .dropdown-content-mobile .view-all {
+            font-weight: 600;
+            background-color: var(--primary-dark-blue);
+            color: var(--gold-accent);
+            text-align: center;
+            border-left: none;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .mobile-nav-links .dropdown-mobile .dropbtn-mobile .fa-caret-down {
+            transition: transform 0.3s ease;
+        }
+        .mobile-nav-links .dropdown-mobile .dropbtn-mobile .fa-rotate-180 {
+            transform: rotate(180deg);
+        }
+
+        /* Media Queries Navigasi */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none; 
+            }
+            .hamburger-menu {
+                display: block; 
+            }
+        }
+        @media (min-width: 1025px) {
+            .nav-links {
+                display: flex; 
+            }
+            .mobile-nav-overlay {
+                display: none; 
+            }
+            .hamburger-menu {
+                display: none;
+            }
+        }
+        /* ========================================================================= */
+        /* --- AKHIR NAVIGASI DAN DROPDOWN --- */
+        /* ========================================================================= */
+        
+        /* --- CSS KONTEN DETAIL PORTOFOLIO (DARI KODE ANDA) --- */
+        #portfolio-service-detail {
+            padding: 4rem 2rem;
+            background: linear-gradient(rgba(15, 28, 54, 0.9), rgba(15, 28, 54, 0.8)), 
+                        url('assets/bg/portfolio-bg.png'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            text-align: center;
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+        .detail-content-container { max-width: 1000px; margin: 0 auto; padding: 1rem 0; }
+        #portfolio-service-detail #detail-title { text-align: center; margin-bottom: 1.5rem; margin-top: 0; font-size: 3.8rem; color: var(--white); text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6); }
+        #portfolio-service-detail #detail-description { text-align: center; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto; color: var(--off-white); font-size: 1.2rem; line-height: 1.8; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); }
+        .detail-hero-image-wrapper { position: relative; width: 100%; max-width: 900px; height: 500px; margin: 3.5rem auto; border-radius: 15px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6); overflow: hidden; background-color: var(--primary-dark-blue); display: flex; align-items: center; justify-content: center; }
+        .detail-hero-image-wrapper::before { content: ''; position: absolute; top: -50px; left: -50px; right: -50px; bottom: -50px; background-image: var(--detail-hero-image-bg-url); background-size: cover; background-position: center; background-repeat: no-repeat; filter: blur(25px) brightness(85%); z-index: 1; }
+        #portfolio-service-detail .detail-hero-image { position: relative; z-index: 2; width: 95%; max-width: 100%; max-height: 100%; object-fit: contain; display: block; margin: 0; border-radius: 8px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); background-color: transparent; filter: none; transform: none; }
+        #portfolio-service-detail .detail-features h3, #portfolio-service-detail .detail-pricing h3 { text-align: center; margin-top: 4rem; margin-bottom: 2rem; color: var(--gold-accent); font-family: 'Poppins', sans-serif; font-size: 2.2rem; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6); }
+        #portfolio-service-detail .detail-features h3::after, #portfolio-service-detail .detail-pricing h3::after { content: ''; display: block; width: 50px; height: 3px; background: linear-gradient(to right, var(--gold-gradient-start), var(--gold-gradient-end)); margin: 0.8rem auto 0; border-radius: 5px; }
+        #features-list { list-style: none; padding: 2.5rem; margin: 2rem auto; max-width: 800px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem 1.5rem; justify-content: center; text-align: left; background-color: var(--secondary-dark-blue); border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); }
+        #features-list li { font-size: 1.1rem; margin-bottom: 0; color: var(--off-white); display: flex; align-items: flex-start; line-height: 1.7; }
+        #features-list li i { color: var(--gold-accent); margin-right: 1rem; font-size: 1.3rem; line-height: 1.7; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3rem; max-width: 1200px; margin-left: auto; margin-right: auto; justify-content: center; align-items: stretch; }
+        .price-card { background-color: var(--secondary-dark-blue); padding: 3rem; border-radius: 15px; text-align: center; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); border: 1px solid var(--gold-accent); transition: all 0.3s ease; transform-style: preserve-3d; perspective: 1000px; display: flex; flex-direction: column; justify-content: space-between; }
+        .price-card:hover { transform: translateY(-10px) scale(1.03) rotateX(2deg) rotateY(-2deg); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
+        .price-card h4 { font-size: 2rem; margin-bottom: 1.2rem; color: var(--gold-accent); font-family: 'Poppins', sans-serif; font-weight: 700; }
+        .price-card .price { font-size: 3rem; font-weight: 800; color: var(--white); margin-bottom: 2.5rem; }
+        .price-card ul { list-style: none; padding: 0; margin-bottom: 3rem; text-align: left; max-width: 280px; margin-left: auto; margin-right: auto; flex-grow: 1; }
+        .price-card ul li { font-size: 1.1rem; color: var(--off-white); margin-bottom: 0.8rem; display: flex; align-items: flex-start; }
+        .price-card ul li i { color: var(--gold-accent); margin-right: 1rem; font-size: 1.2rem; line-height: 1.5; }
+        .price-card .btn-cta { width: 100%; padding: 1.2rem; font-size: 1.15rem; margin-top: auto; }
+        .back-to-portfolio { text-align: center; margin-top: 5rem; padding-bottom: 4rem; }
+        @media (max-width: 600px) { .pricing-grid { grid-template-columns: 1fr; gap: 1rem; max-width: 350px; } }
+        @media (max-width: 1024px) { #portfolio-service-detail { padding: 3.5rem 1.8rem; } #portfolio-service-detail #detail-title { font-size: 3.2rem; } #portfolio-service-detail #detail-description { font-size: 1.1rem; max-width: 700px; margin-bottom: 2.5rem; } .detail-hero-image-wrapper { max-width: 800px; height: 450px; margin: 3rem auto; } #portfolio-service-detail .detail-features h3, #portfolio-service-detail .detail-pricing h3 { font-size: 2rem; margin-top: 3.5rem; margin-bottom: 1.8rem; } #features-list { max-width: 700px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem 1.2rem; margin: 1.8rem auto; padding: 2rem; } .pricing-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 700px; margin-top: 2.5rem; } .price-card { padding: 2.5rem; } .price-card h4 { font-size: 1.8rem; } .price-card .price { font-size: 2.8rem; } .price-card ul { margin-bottom: 2rem; max-width: 250px; } .price-card ul li { font-size: 1.05rem; } .price-card .btn-cta { padding: 1.1rem; font-size: 1.05rem; } .back-to-portfolio { margin-top: 4rem; padding-bottom: 3.5rem; } }
+        @media (max-width: 768px) { #portfolio-service-detail { padding: 3rem 1.5rem; } #portfolio-service-detail #detail-title { font-size: 2.8rem; margin-bottom: 1.2rem; } #portfolio-service-detail #detail-description { font-size: 1.05rem; margin-bottom: 2rem; max-width: 600px; } .detail-hero-image-wrapper { max-width: 100%; height: 400px; margin: 2.5rem auto; } #portfolio-service-detail .detail-hero-image { width: 95%; } #portfolio-service-detail .detail-features h3, #portfolio-service-detail .detail-pricing h3 { font-size: 1.8rem; margin-top: 3rem; margin-bottom: 1.5rem; } #features-list { grid-template-columns: 1fr; max-width: 500px; margin: 1.5rem auto; gap: 1rem; padding: 1.5rem; } .pricing-grid { grid-template-columns: 1fr; gap: 1.5rem; max-width: 500px; margin-top: 2rem; } .price-card { padding: 2rem; } .price-card h4 { font-size: 1.6rem; } .price-card .price { font-size: 2.5rem; } .price-card ul { margin-bottom: 1.8rem; max-width: 200px; } .price-card ul li { font-size: 1rem; } .price-card ul li i { font-size: 1.2rem; } .price-card .btn-cta { padding: 0.9rem; font-size: 1rem; } .back-to-portfolio { margin-top: 3rem; padding-bottom: 2.5rem; } }
+        @media (max-width: 480px) { #portfolio-service-detail { padding: 2.5rem 1rem; } #portfolio-service-detail #detail-title { font-size: 2.2rem; margin-bottom: 1rem; } #portfolio-service-detail #detail-description { font-size: 0.95rem; margin-bottom: 1.5rem; } .detail-hero-image-wrapper { max-height: 300px; margin: 2rem auto; } #portfolio-service-detail .detail-features h3, #portfolio-service-detail .detail-pricing h3 { font-size: 1.6rem; margin-top: 2.5rem; margin-bottom: 1rem; } #features-list { gap: 0.8rem; padding: 1.2rem; } .price-card { padding: 1.5rem; } .price-card h4 { font-size: 1.4rem; } .price-card .price { font-size: 2rem; } .price-card ul { margin-bottom: 1.2rem; max-width: 160px; } .price-card ul li { font-size: 0.9rem; margin-bottom: 0.6rem; } .price-card ul li i { font-size: 1.1rem; margin-right: 0.8rem; } .price-card .btn-cta { padding: 0.7rem; font-size: 0.85rem; } .back-to-portfolio { margin-top: 2rem; padding-bottom: 2rem; } }
+    </style>
+</head>
+<body>
+    <!-- Header / Navbar (DIPERBAIKI DENGAN STRUKTUR DROPDOWN YANG LENGKAP) -->
+    <header class="hero-section nav-only">
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html">Your<span class="gold-text">Web</span>Creator</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html#about">Tentang Kami</a>
+                <a href="index.html#services">Layanan</a>
+                
+                <!-- START: DROPDOWN PORTOFOLIO (DESKTOP) -->
+                <div class="dropdown">
+                    <a href="index.html#portfolio" class="dropbtn">Portofolio <i class="fas fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="ecommerce-website-detail.html">E-Commerce Website</a>
+                        <a href="landing-page-detail.html">Landing Page Modern</a>
+                        <a href="portfolio-service-detail.html">Portofolio Kreatif</a>
+                        <a href="company-profile-detail.html">Company Profile</a>
+                        <a href="blog-website-detail.html">Blog / News Website</a>
+                        <a href="restaurant-website-detail.html">Website Restoran</a>
+                        <a href="index.html#portfolio" class="view-all">Lihat Semua Proyek</a>
+                    </div>
+                </div>
+                <!-- END: DROPDOWN PORTOFOLIO (DESKTOP) -->
+                
+                <a href="index.html#contact">Kontak</a>
+            </nav>
+            <div class="hamburger-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay (DIPERBAIKI DENGAN STRUKTUR DROPDOWN YANG LENGKAP) -->
+    <div class="mobile-nav-overlay">
+        <div class="close-btn">&times;</div>
+        <nav class="mobile-nav-links">
+            <a href="index.html#about">Tentang Kami</a>
+            <a href="index.html#services">Layanan</a>
+            
+            <!-- START: DROPDOWN PORTOFOLIO (MOBILE) -->
+            <div class="dropdown-mobile">
+                <a href="index.html#portfolio" class="dropbtn-mobile">Portofolio <i class="fas fa-caret-down"></i></a>
+                <div class="dropdown-content-mobile">
+                    <a href="ecommerce-website-detail.html">E-Commerce Website</a>
+                    <a href="landing-page-detail.html">Landing Page Modern</a>
+                    <a href="portfolio-service-detail.html">Portofolio Kreatif</a>
+                    <a href="company-profile-detail.html">Company Profile</a>
+                    <a href="blog-website-detail.html">Blog / News Website</a>
+                    <a href="restaurant-website-detail.html">Website Restoran</a>
+                    <a href="index.html#portfolio" class="view-all">Lihat Semua Proyek</a>
+                </div>
+            </div>
+            <!-- END: DROPDOWN PORTOFOLIO (MOBILE) -->
+            
+            <a href="index.html#contact">Kontak</a>
+        </nav>
+    </div>
+
+    <!-- Detail Layanan Portofolio Kreatif Section -->
+    <section id="portfolio-service-detail" class="section">
+        <div class="detail-content-container">
+            <h1 id="detail-title" class="section-title reveal-effect"></h1>
+            <p id="detail-description" class="lead-text reveal-effect"></p>
+
+            <!-- ---- PEMBUNGKUS GAMBAR UTAMA (dengan efek blur pada latar belakangnya) ---- -->
+            <div class="detail-hero-image-wrapper reveal-effect">
+                <img id="detail-image" src="" alt="Gambar Layanan Portofolio" class="detail-hero-image">
+            </div>
+            <!-- -------------------------------------------- -->
+            
+            <div class="detail-features reveal-effect">
+                <h3>Fitur Utama</h3>
+                <ul id="features-list">
+                    <!-- Fitur akan dimuat di sini oleh JavaScript -->
+                </ul>
+            </div>
+
+            <div class="detail-pricing reveal-effect">
+                <h3>Paket Harga</h3>
+                <div class="pricing-grid" id="pricing-packages">
+                    <!-- Paket harga akan dimuat di sini oleh JavaScript -->
+                </div>
+            </div>
+
+            <div class="back-to-portfolio reveal-effect">
+                <a href="index.html#services" class="btn btn-submit"><i class="fas fa-arrow-left"></i> Kembali ke Layanan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer BARU -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+
+            <!-- Kolom 1: Logo & Hak Cipta -->
+            <div class="footer-logo">
+                <a href="index.html">Your<span class="gold-text">Web</span>Creator</a>
+                <p class="copyright">&copy; <span id="current-year"></span> YourWebCreator. Hak Cipta Dilindungi.</p>
+            </div>
+
+            <!-- Kolom 2: Navigasi -->
+            <nav class="footer-nav">
+                <h4>Navigasi</h4>
+                <a href="index.html#about">Tentang</a>
+                <a href="index.html#services">Layanan</a>
+                <a href="index.html#portfolio">Portofolio</a>
+                <a href="index.html#contact">Kontak</a>
+                <a href="#">Privasi</a>
+            </nav>
+
+            <!-- Kolom 3: Kontak & Sosial Media (KONTEN BARU) -->
+            <div class="footer-contact">
+                <h4>Hubungi Kami</h4>
+                <address>
+                    Jl. Kreatifitas No. 10<br>
+                    Kota Inovasi, Kode Pos 12345<br>
+                    Indonesia
+                </address>
+
+                <div class="social-links">
+                    <a href="mailto:emailanda@example.com" class="social-icon email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.instagram.com/akunanda" class="social-icon instagram" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@akunanda" class="social-icon tiktok" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</footer>
+    
+    <!-- --- JAVASCRIPT SPESIFIK UNTUK HALAMAN DETAIL LAYANAN PORTOFOLIO INI (FIXED) --- -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        // Data spesifik untuk Layanan Portofolio Kreatif (HANYA BAGIAN INI yang berbeda di setiap file)
+        const portfolioServiceData = {
+            title: "Portofolio Kreatif & Interaktif",
+            description: "Pamerkan karya terbaik Anda dengan website portofolio yang elegan, profesional, dan mudah diakses di mana saja. Kami desain untuk membuat kesan mendalam bagi setiap pengunjung.",
+            image: "assets/images/portofolio.png", // GANTI DENGAN PATH GAMBAR UTAMA ANDA
+            features: [
+                "Desain Galeri yang Elegan & Modern",
+                "Animasi Transisi Proyek yang Smooth",
+                "Halaman Detail Proyek yang Kaya Konten",
+                "Integrasi Sosial Media untuk Sharing",
+                "Formulir Kontak Langsung ke Inbox Anda",
+                "Responsif Sempurna di Semua Perangkat",
+                "Optimasi Gambar untuk Performa Cepat",
+                "Fitur Filter Kategori Proyek (opsional)"
+            ],
+            packages: [
+                { name: "Personal Showcase", price: "Rp 3.000.000", details: ["Desain Template Modern", "Galeri Maks. 10 Proyek", "Halaman About & Kontak", "Gratis Domain & Hosting 1 Thn*", "Support 1 Bulan"] },
+                { name: "Professional Artist", price: "Rp 6.000.000", details: ["Desain Kustom Eksklusif", "Unlimited Proyek", "Halaman Blog / News", "Integrasi Instagram Feed", "SEO On-Page Lengkap", "Gratis Domain & Hosting 1 Thn*", "Support 3 Bulan"] },
+                { name: "Agency Pro", price: "Hubungi Kami", details: ["Desain Kustom Premium", "Multi-User / Team Support", "Video Portfolio Integration", "Private Project Access", "Prioritas Support 6 Bulan", "Pelatihan Admin"] }
+            ]
+        };
+
+        const loadDetail = () => {
+            const detail = portfolioServiceData;
+
+            if (!detail) {
+                document.getElementById('detail-title').textContent = "Layanan Tidak Ditemukan";
+                return;
+            }
+            
+            // Set data konten
+            document.title = `Detail Layanan | ${detail.title}`;
+            document.getElementById('detail-title').textContent = detail.title;
+            document.getElementById('detail-description').textContent = detail.description;
+            const detailImageElement = document.getElementById('detail-image');
+            detailImageElement.src = detail.image;
+            detailImageElement.alt = detail.title;
+            const detailImageWrapper = document.querySelector('.detail-hero-image-wrapper');
+            detailImageWrapper.style.setProperty('--detail-hero-image-bg-url', `url('${detail.image}')`);
+
+            // Isi daftar fitur
+            const featuresList = document.getElementById('features-list');
+            featuresList.innerHTML = '';
+            detail.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-check-circle gold-text"></i> ${feature}`;
+                featuresList.appendChild(li);
+            });
+
+            // Isi paket harga
+            const pricingPackages = document.getElementById('pricing-packages');
+            pricingPackages.innerHTML = '';
+            detail.packages.forEach(pkg => {
+                const card = document.createElement('div');
+                card.className = 'price-card';
+                card.innerHTML = `
+                    <h4>${pkg.name}</h4>
+                    <p class="price">${pkg.price}</p>
+                    <ul>
+                        ${pkg.details.map(d => `<li><i class="fas fa-check"></i> ${d}</li>`).join('')}
+                    </ul>
+                    <a href="#" class="btn btn-cta buy-whatsapp-btn"
+                       data-package="${pkg.name}"
+                       data-project="${detail.title}"
+                       data-price="${pkg.price}">
+                       <i class="fab fa-whatsapp"></i> Beli Paket ${pkg.name}
+                    </a>
+                `;
+                pricingPackages.appendChild(card);
+            });
+
+            // Tambahkan event listener untuk tombol WhatsApp
+            document.querySelectorAll('.buy-whatsapp-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const packageName = this.dataset.package;
+                    const projectName = this.dataset.project;
+                    const price = this.dataset.price;
+                    const whatsappNumber = '6281234567890'; // GANTI DENGAN NOMOR WHATSAPP ANDA
+
+                    const message = encodeURIComponent(
+                        `Halo YourWebCreator, saya tertarik dengan jasa pembuatan website "${projectName}" ` +
+                        `dan ingin memesan Paket "${packageName}" dengan harga ${price}. ` +
+                        `Mohon informasinya lebih lanjut.`
+                    );
+                    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+                });
+            });
+
+            // Inisialisasi ScrollReveal untuk konten dinamis
+            if (typeof ScrollReveal !== 'undefined') {
+                ScrollReveal().reveal('.detail-content-container > *:not(.detail-hero-image-wrapper)', { interval: 150 });
+                ScrollReveal().reveal('.detail-hero-image-wrapper', { origin: 'top', distance: '50px' });
+                ScrollReveal().reveal('#features-list li', { interval: 50 });
+                ScrollReveal().reveal('.price-card', { interval: 100 });
+            }
+        };
+        
+        loadDetail();
+
+        // --- Logika Menu Hamburger & Dropdown Mobile (FIXED) ---
+        const hamburgerMenu = document.querySelector('.hamburger-menu');
+        const mobileNavOverlay = document.querySelector('.mobile-nav-overlay');
+        const closeBtn = document.querySelector('.mobile-nav-overlay .close-btn');
+        // Pastikan elemen dropdown mobile ada di HTML
+        const dropbtnMobile = document.querySelector('.dropdown-mobile .dropbtn-mobile');
+        const dropdownContentMobile = document.querySelector('.dropdown-content-mobile');
+
+        const closeMobileMenu = () => {
+            mobileNavOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+            // Tutup dropdown mobile juga jika terbuka
+            if (dropdownContentMobile && dropdownContentMobile.classList.contains('show')) {
+                dropdownContentMobile.classList.remove('show');
+                const icon = dropbtnMobile ? dropbtnMobile.querySelector('.fa-caret-down') : null;
+                if (icon) {
+                    icon.classList.remove('fa-rotate-180');
+                }
+            }
+        };
+
+        if (hamburgerMenu && mobileNavOverlay) {
+            
+            // Mengganti klik Hamburger menjadi Toggle Buka/Tutup
+            hamburgerMenu.addEventListener('click', () => {
+                const isOpen = mobileNavOverlay.classList.contains('open');
+                if (isOpen) {
+                    closeMobileMenu();
+                } else {
+                    mobileNavOverlay.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+
+            // Tombol X tetap berfungsi untuk menutup
+            closeBtn.addEventListener('click', closeMobileMenu);
+            
+            // Menutup overlay saat mengklik di area luar menu (langsung di overlay)
+            mobileNavOverlay.addEventListener('click', (e) => {
+                // Periksa apakah yang diklik adalah OVERLAY itu sendiri
+                if (e.target === mobileNavOverlay) {
+                    closeMobileMenu();
+                }
+            });
+
+
+            // Logika Dropdown Portofolio Mobile (Toggle)
+            if (dropbtnMobile && dropdownContentMobile) {
+                dropbtnMobile.addEventListener('click', (e) => {
+                    e.preventDefault(); 
+                    e.stopPropagation();
+                    
+                    dropdownContentMobile.classList.toggle('show');
+                    
+                    const icon = dropbtnMobile.querySelector('.fa-caret-down');
+                    if (icon) {
+                        icon.classList.toggle('fa-rotate-180');
+                    }
+                });
+            }
+
+            // Logika untuk menutup overlay saat link (anchor) diklik
+            document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    // Hanya tutup menu jika bukan tombol dropdown (dropbtn-mobile)
+                    if (!e.currentTarget.classList.contains('dropbtn-mobile')) {
+                        closeMobileMenu();
+                    }
+                });
+            });
+        }
+        
+        // --- Logika Footer ---
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    });
+</script>
+</body>
+</html>
